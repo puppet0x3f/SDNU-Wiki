@@ -1,0 +1,63 @@
+[
+  {
+    "id": "sdu-2027",
+    "school": "山东大学",
+    "college": "计算机科学与技术学院",
+    "title": "2027 年推免硕士与本科直博生预报名",
+    "type": "预推免",
+    "posted": "2026-08-31",
+    "start": "2026-09-01T09:00",
+    "end": "2026-09-11T17:00",
+    "materials": "",
+    "checked": "2026-12-12",
+    "summary": "面向已获得或预计可获得本校推免资格的本科生。学院在青岛培养研究生，硕士和直博的申请条件有所不同，需分别核对。预报名后要检查系统审核结果，通过复试后仍须在全国推免系统确认。",
+    "url": "https://www.cs.sdu.edu.cn/info/1068/6891.htm",
+    "apply": "https://yanzhao.sdu.edu.cn"
+  },
+  {
+    "id": "sdu-camp-2026",
+    "school": "山东大学",
+    "college": "计算机科学与技术学院",
+    "title": "2026 年全国优秀大学生暑期夏令营",
+    "type": "夏令营",
+    "posted": "2026-06-24",
+    "start": "2026-06-29",
+    "end": "2026-07-08",
+    "materials": "",
+    "checked": "2026-12-12",
+    "summary": "面向计算机、软件、通信、数学等相关方向的本科生。报名时需提交成绩、排名等材料，活动包括团队介绍和升学政策讲解。原文对年级和毕业届别的表述存在疑问，请直接向学院核实。",
+    "url": "https://www.cs.sdu.edu.cn/info/1068/6855.htm",
+    "apply": "https://sduyjs.sdu.edu.cn/yjszs/plugins/zs/xlyxsd/entrance#/xlyksdSummerCamp"
+  },
+  {
+    "id": "ustc-camp-2026",
+    "school": "中国科学技术大学",
+    "college": "计算机科学与技术学院",
+    "title": "2026 年计算机学院暑期科学营",
+    "type": "夏令营",
+    "posted": "2026-06-18",
+    "start": "",
+    "end": "",
+    "closed": true,
+    "materials": "",
+    "checked": "2026-12-12",
+    "summary": "面向 2027 届计算机类本科生，成绩需满足所在学校推免要求。申请材料在线上传，入营后全程线下参加。活动时间为 7 月 13 日至 17 日，学院原文未列出具体报名截止时刻。",
+    "url": "https://cs.ustc.edu.cn/2026/0519/c22510a741173/page.htm",
+    "apply": "http://xspt.ustc.edu.cn/"
+  },
+  {
+    "id": "pku-camp-2026",
+    "school": "北京大学",
+    "college": "计算机学院",
+    "title": "2026 年计算机学院优秀大学生夏令营",
+    "type": "夏令营",
+    "posted": "2026-05-29",
+    "start": "2026-06-01",
+    "end": "2026-06-15T17:00",
+    "materials": "2026-06-15T17:00",
+    "checked": "2026-12-12",
+    "summary": "面向预计 2027 年 7 月毕业、希望从事计算机研究的本科生。学院对外语水平及申请资格有具体要求。网上申报、材料合并上传与补充问卷均需按时完成，入营后按通知另寄纸质材料。",
+    "url": "https://cs.pku.edu.cn/info/1051/5810.htm",
+    "apply": "https://admission.pku.edu.cn/"
+  }
+]

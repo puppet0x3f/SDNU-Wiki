@@ -1,0 +1,26 @@
+[
+  {
+    "school": "山东大学",
+    "college": "计算机科学与技术学院",
+    "name": "研究生教育",
+    "url": "https://www.cs.sdu.edu.cn/yjsjy.htm",
+    "links": "a[href*='info/1068/']",
+    "body": ".v_news_content"
+  },
+  {
+    "school": "北京大学",
+    "college": "计算机学院",
+    "name": "研究生招生",
+    "url": "https://cs.pku.edu.cn/zsxx/yjszs.htm",
+    "links": "a[href*='info/1051/']",
+    "body": ".v_news_content"
+  },
+  {
+    "school": "中国科学技术大学",
+    "college": "计算机科学与技术学院",
+    "name": "研招动态",
+    "url": "https://cs.ustc.edu.cn/yzdt/list.htm",
+    "links": "a[href*='/c22510a']",
+    "body": ".wp_articlecontent"
+  }
+]
