@@ -8,7 +8,7 @@ const router = createRouter({
     '/',
     '/courses',
     '/notices',
-    '/course/:id',
+    '/course/:id/:file?',
     '/notice/:id',
     '/search',
     '/saved',

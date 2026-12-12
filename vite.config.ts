@@ -10,8 +10,16 @@ function catalog() {
       const [meta, ...body] = readFileSync('courses/' + f, 'utf8').split('\n')
       const course = JSON.parse(meta)
       const files = course.files.map(([type, title, name]: string[]) => {
-        const path = '/files/' + name + '.md'
-        return { type, title, path, size: statSync('public' + path).size }
+        const filename = /\.(?:pdf|pptx?|docx?|zip|md)$/i.test(name) ? name : name + '.md'
+        const ext = filename.slice(filename.lastIndexOf('.') + 1).toLowerCase()
+        return {
+          id: filename.replace(/\.md$/i, ''),
+          ext,
+          type,
+          title,
+          path: '/files/' + filename.split('/').map(encodeURIComponent).join('/'),
+          size: statSync('public/files/' + filename).size,
+        }
       })
       return { ...course, files, description: body.join('\n').trim() }
     })

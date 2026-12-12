@@ -1,5 +1,7 @@
 import { ref } from 'vue'
 export interface Resource {
+  id: string
+  ext: string
   type: string
   title: string
   path: string
