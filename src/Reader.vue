@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { marked } from 'marked'
+import { renderMarkdown } from './markdown'
+import { ragEnabled } from './rag/client'
 import {
   Search,
   ChevronRight,
@@ -12,18 +13,17 @@ import {
   ListTree,
   ArrowLeft,
   ArrowRight,
-  Sun,
-  Moon,
-  Monitor,
   Menu,
   Clock3,
   Link2,
   Check,
   ArrowUpRight,
   LibraryBig,
+  MessageCircleQuestion,
   List,
 } from 'lucide-vue-next'
 import { courses, type Course, type Resource } from './library'
+import ThemeSwitch from './ThemeSwitch.vue'
 import './reader.css'
 
 const props = defineProps<{
@@ -41,15 +41,7 @@ const drawer = ref(''),
   search = ref(''),
   searchInput = ref<HTMLInputElement>()
 const shortcut = /mac|iphone|ipad/i.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
-const theme = ref('auto')
-try {
-  theme.value = localStorage.getItem('sdnu.reader.theme') || 'auto'
-} catch {}
-watch(theme, (value) => {
-  try {
-    localStorage.setItem('sdnu.reader.theme', value)
-  } catch {}
-})
+const theme = defineModel<string>('theme', { required: true })
 const folded = ref(new Set<string>())
 function fold(id: string) {
   if (folded.value.has(id)) folded.value.delete(id)
@@ -131,7 +123,12 @@ const html = ref(''),
 const outline = ref<{ id: string; label: string; sub: boolean }[]>([])
 const current = ref('top')
 let headings: HTMLElement[] = []
+// A short last screen may show several headings. Keep the requested one active
+// until the reader actually moves away from the landing position.
+let landingY: number | undefined
 function markSection() {
+  if (landingY !== undefined && Math.abs(window.scrollY - landingY) < 2) return
+  landingY = undefined
   const bottom =
     window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
   const visible = bottom ? headings : headings.filter((h) => h.getBoundingClientRect().top < 145)
@@ -142,6 +139,7 @@ function jump(id: string) {
   if (id === 'top') window.scrollTo(0, 0)
   else document.getElementById(id)?.scrollIntoView()
   current.value = id
+  landingY = window.scrollY
 }
 function buildOutline() {
   headings = Array.from(content.value?.querySelectorAll<HTMLElement>('h2,h3') || [])
@@ -151,7 +149,24 @@ function buildOutline() {
   })
   markSection()
 }
+const invalidSection = ref(false)
+function followCitation() {
+  invalidSection.value = false
+  landingY = undefined
+  for (const h of headings) h.classList.remove('cited')
+  const section = route.query.section
+  if (!html.value || !props.file || section === undefined) return
+  const heading = typeof section === 'string' && /^\d+$/.test(section) && headings[Number(section)]
+  if (!heading) {
+    invalidSection.value = true
+    jump('top')
+    return
+  }
+  heading.classList.add('cited')
+  jump(heading.id)
+}
 watch([() => route.path, () => props.filtered, type, html], buildOutline, { flush: 'post' })
+watch([html, () => route.query.section], followCitation, { flush: 'post' })
 watch(
   () => route.fullPath,
   () => {
@@ -175,7 +190,7 @@ watch(
       const body = await res.text()
       if (request.signal.aborted) return
       if (/^\s*<!doctype html/i.test(body)) throw Error()
-      html.value = marked.parse(body.replace(/^# [^\n]*(\n|$)/, '').replaceAll('<', '&lt;'), { async: false })
+      html.value = renderMarkdown(body)
     } catch {
       if (!request.signal.aborted) failed.value = true
     }
@@ -195,7 +210,7 @@ onUnmounted(() => {
 <template>
   <div class="wiki" :data-theme="theme">
     <header class="wiki-bar">
-      <RouterLink to="/" class="brand"><img src="/mark.svg" alt="" />SDNU Wiki</RouterLink>
+      <RouterLink to="/" class="brand"><img src="/guide.svg" alt="" />SDNU Wiki</RouterLink>
       <div class="finder" @focusout="leaveSearch">
         <label class="row"
           ><Search /><input
@@ -222,19 +237,9 @@ onUnmounted(() => {
         </div>
       </div>
       <div class="wiki-tools row">
-        <RouterLink to="/notices">保研通知</RouterLink>
+        <RouterLink to="/notices">保研招生</RouterLink>
         <RouterLink to="/saved" class="inline"><Bookmark />我的收藏</RouterLink>
-        <label class="theme-switch row"
-          ><Sun v-if="theme === 'light'" /><Moon v-else-if="theme === 'dark'" /><Monitor v-else /><span>{{
-            theme === 'light' ? '浅色' : theme === 'dark' ? '深色' : '自动'
-          }}</span
-          ><ChevronDown />
-          <select v-model="theme" aria-label="阅读主题">
-            <option value="auto">跟随系统</option>
-            <option value="light">浅色</option>
-            <option value="dark">深色</option>
-          </select></label
-        >
+        <ThemeSwitch v-model="theme" />
       </div>
     </header>
     <div class="wiki-mobile">
@@ -275,8 +280,12 @@ onUnmounted(() => {
           </div>
         </div>
         <div class="tree-links">
-          <RouterLink to="/saved">我的收藏</RouterLink><RouterLink to="/notices">保研通知</RouterLink
-          ><RouterLink to="/about">关于本站</RouterLink>
+          <RouterLink to="/competitions">学科竞赛</RouterLink>
+          <RouterLink to="/notices">保研招生</RouterLink>
+          <RouterLink to="/labs">导师实习</RouterLink>
+          <RouterLink to="/conferences">CCF 会议</RouterLink>
+          <RouterLink to="/saved">我的收藏</RouterLink>
+          <RouterLink to="/about">关于本站</RouterLink>
         </div>
       </aside>
       <main class="wiki-page">
@@ -295,6 +304,12 @@ onUnmounted(() => {
             <h1>{{ file.title }}</h1>
             <div class="byline row">
               <span>{{ file.type }}</span><span><Clock3 /> {{ course.date }} 更新</span>
+              <RouterLink
+                v-if="ragEnabled && file.ext === 'md'"
+                :to="{ path: '/ask', query: { course: course.id, file: file.id } }"
+                class="inline ask-this"
+                ><MessageCircleQuestion />问本篇</RouterLink
+              >
               <button @click="copy" class="inline">
                 <Check v-if="copied" /><Link2 v-else />{{ copied ? '已复制' : '复制链接' }}
               </button>
@@ -302,6 +317,7 @@ onUnmounted(() => {
                 ><Download />下载 {{ file.ext.toUpperCase() }}</a
               >
             </div>
+            <p v-if="invalidSection" class="lead" role="status">小节位置已变更，已回到文首。</p>
             <template v-if="file.ext === 'md'"
               ><p v-if="failed">资料暂时无法读取，请稍后重试。</p>
               <div v-else class="markdown" v-html="html || '正在加载…'"></div
@@ -321,7 +337,11 @@ onUnmounted(() => {
             </div>
           </template>
           <template v-else>
-            <div class="row intro-title">
+            <div v-if="!course" class="library-hero">
+              <h1>课程资料库</h1>
+              <p>{{ courses.length }} 门课程　·　{{ index.length }} 份资料</p>
+            </div>
+            <div v-else class="row intro-title">
               <h1>{{ course?.name || '课程资料库' }}</h1>
               <button v-if="course" class="inline" @click="$emit('toggle', path(course))">
                 <Bookmark :fill="saved.includes(path(course)) ? 'currentColor' : 'none'" />{{

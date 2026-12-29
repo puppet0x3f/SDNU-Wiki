@@ -1,0 +1,14 @@
+{
+  "visibility": "public",
+  "allow_index": true,
+  "allow_external": false,
+  "allow_preview": true,
+  "rights_note": "本站公开课程简介、原创笔记和人工核对后发布的通知字段。仅供本地检索与原文定位。",
+  "ids": [
+    "course:network", "course:network:web", "course:network:udp", "course:network:network",
+    "course:structures", "course:structures:graph", "course:structures:tree",
+    "course:os", "course:os:schedule", "course:os:memory",
+    "course:algorithm", "course:algorithm:greedy", "course:algorithm:dp",
+    "notice:sdu-2027", "notice:sdu-camp-2026", "notice:ustc-camp-2026", "notice:pku-camp-2026"
+  ]
+}

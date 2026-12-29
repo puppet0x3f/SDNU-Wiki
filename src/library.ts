@@ -1,3 +1,4 @@
+import { noticeStatus } from './noticeClock'
 import { ref } from 'vue'
 export interface Resource {
   id: string
@@ -28,13 +29,46 @@ export interface Notice {
   materials: string
   checked: string
   posted: string
-  closed?: boolean
+  closed?: boolean | ''
+  event_year?: number | null
+  cohort_year?: number | null
+  event_id?: string
+  source_key?: string
+  checked_at?: string
+  evidence_excerpt?: string
+  supersedes?: string
+  attachment_pending?: boolean
   summary: string
   url: string
   apply: string
   change?: string
   supplement?: string
 }
+export interface Milestone {
+  label: string
+  at: string
+  zone: 'AoE' | 'UTC' | 'Asia/Shanghai'
+}
+export interface Opportunity {
+  id: string
+  section: 'competitions' | 'labs' | 'conferences'
+  type: string
+  org: string
+  title: string
+  summary: string
+  url: string
+  source_key: string
+  checked: string
+  posted?: string
+  audience?: string
+  format?: string
+  location?: string
+  ongoing?: boolean
+  tags: string[]
+  dates: Milestone[]
+}
+export const opportunities = ref<Opportunity[]>([])
+export const opportunityError = ref(false)
 declare const __COURSES__: Course[]
 export const courses = __COURSES__
 export const notices = ref<Notice[]>([])
@@ -46,19 +80,24 @@ async function data(file: string) {
   if (!response.ok) throw Error('无法加载')
   return response.json()
 }
+let revision = 0
 export async function refresh() {
+  const id = ++revision
   loading.value = true
-  try {
-    const list = await data('notices')
-    if (!Array.isArray(list)) throw Error()
-    notices.value = list
-    error.value = false
-  } catch {
-    error.value = true
-  } finally {
-    loading.value = false
-  }
-  checks.value = await data('sources').catch(() => ({}))
+  const [list, more, health] = await Promise.all([
+    data('notices').catch(() => null),
+    data('opportunities').catch(() => null),
+    data('sources').catch(() => ({})),
+  ])
+  if (revision !== id) return
+  error.value = !Array.isArray(list)
+  opportunityError.value = !Array.isArray(more)
+  const records: Notice[] = error.value ? [] : list
+  const superseded = new Set(records.map((n) => n.supersedes).filter(Boolean))
+  notices.value = records.filter((n) => !superseded.has(n.id))
+  opportunities.value = opportunityError.value ? [] : more
+  checks.value = health
+  loading.value = false
 }
 refresh()
 function clock() {
@@ -71,10 +110,7 @@ window.addEventListener('focus', () => {
   refresh()
 })
 export function status(n: Notice, at = now.value) {
-  if (n.closed || (n.end && (n.end.length === 10 ? n.end < at.slice(0, 10) : n.end <= at))) return '已结束'
-  if (n.start && n.start > at) return '未开始'
-  if (!n.end || !n.start) return '待确认'
-  return '报名中'
+  return noticeStatus(n, at)
 }
 export const display = (s: string) => (s ? s.replace('T', ' ') : '见官网原文')
 export function deadline(n: Notice) {
@@ -83,4 +119,4 @@ export function deadline(n: Notice) {
 }
 export const repo = 'https://github.com/puppet0x3f/SDNU-Wiki'
 export const email = import.meta.env.VITE_CONTACT_EMAIL
-export const icp = import.meta.env.VITE_ICP_NUMBER
+export const icp = import.meta.env.VITE_ICP_NUMBER || '闽ICP备2026054762号'

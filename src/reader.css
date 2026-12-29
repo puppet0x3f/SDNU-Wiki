@@ -1,25 +1,11 @@
 .wiki {
-  color-scheme: light dark;
-  --sheet: light-dark(#fffefa, #181c20);
-  --side: light-dark(#f6f6f0, #20252a);
-  --ink: light-dark(#172f30, #eff3f3);
-  --teal: light-dark(#115e54, #8ad9c5);
-  --muted: light-dark(#566964, #b1bcbe);
-  --line: light-dark(#dce4df, #343d40);
-  --tint: light-dark(#dfeee7, #27453f);
-  --bar: 68px;
+  --bar: 64px;
   --left: clamp(256px, 21vw, 314px);
   --right: clamp(190px, 18vw, 260px);
-  --pad: clamp(26px, 3.7vw, 68px);
+  --pad: clamp(24px, 2.75vw, 56px);
   background: var(--sheet);
   color: var(--ink);
   min-height: 100dvh;
-}
-.wiki[data-theme='light'] {
-  color-scheme: light;
-}
-.wiki[data-theme='dark'] {
-  color-scheme: dark;
 }
 .wiki-bar,
 .wiki-layout {
@@ -36,53 +22,19 @@
   border-bottom: 1px solid var(--line);
 }
 .wiki-bar .brand {
-  padding-left: 26px;
-  color: var(--ink);
-  font-size: 25px;
-  gap: 9px;
-}
-.wiki-bar .brand img {
-  width: 35px;
+  padding-left: 24px;
 }
 .wiki-bar .finder {
   margin-left: var(--pad);
   width: min(370px, 70%);
   position: relative;
 }
-.finder label {
-  background: var(--sheet);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0 12px;
-  height: 40px;
-  gap: 10px;
-  color: var(--muted);
-}
-.finder label:focus-within {
-  border-color: var(--teal);
-}
-.finder input {
-  font-size: 14px;
-  flex: 1;
-  min-width: 0;
-  outline: none;
-  color: var(--ink);
-}
-.finder input::placeholder {
-  color: var(--muted);
-}
-.finder kbd {
-  border: 1px solid var(--line);
-  padding: 1px 6px;
-  border-radius: 4px;
-  font: 12px/1.5 system-ui;
-}
 .results {
   position: absolute;
   top: calc(100% + 8px);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 12px 30px #132e2d24;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px #132e2d0e;
   padding: 8px;
   background: var(--sheet);
   width: 100%;
@@ -101,11 +53,11 @@
   color: var(--muted);
 }
 .results a:hover {
-  background: var(--tint);
+  background: var(--side);
 }
 .site-search {
   border-top: 1px solid var(--line);
-  color: var(--teal);
+  color: var(--accent);
 }
 .wiki-tools {
   justify-self: end;
@@ -113,24 +65,6 @@
   white-space: nowrap;
   padding-right: 30px;
   font-size: 14px;
-}
-.theme-switch {
-  position: relative;
-  border-left: 1px solid var(--line);
-  padding-left: 22px;
-  gap: 7px;
-}
-.theme-switch select {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-}
-.theme-switch:focus-within {
-  outline: 1px solid var(--teal);
-}
-.theme-switch svg:last-of-type {
-  width: 15px;
 }
 .wiki-mobile,
 .scrim {
@@ -150,27 +84,27 @@
 }
 .tree {
   border-right: 1px solid var(--line);
-  background: var(--side);
-  padding: 24px 17px 40px;
+  background: var(--sheet);
+  padding: 16px 16px 40px;
   font-size: 14px;
 }
 .index-link {
   gap: 9px;
   font-size: 15px;
   font-weight: 600;
-  border-radius: 6px;
-  padding: 10px 12px;
+  padding: 8px 10px;
 }
 .tree a.router-link-exact-active {
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 650;
 }
-.index-link.router-link-exact-active,
-.leaves .router-link-exact-active {
-  background: var(--tint);
+.tree .index-link.router-link-exact-active {
+  color: white;
+  background: var(--fill);
+  border-radius: 4px;
 }
 .branch {
-  margin-top: 15px;
+  margin-top: 10px;
 }
 .branch > .row {
   justify-content: space-between;
@@ -199,18 +133,17 @@
 .leaves {
   margin: 4px 0 0 20px;
   border-left: 1px solid var(--line);
-  padding-left: 5px;
   color: var(--muted);
 }
 .leaves a {
   display: block;
   line-height: 1.65;
-  padding: 6px 10px;
-  border-radius: 5px;
+  margin-left: -1px;
+  padding: 4px 8px 4px 14px;
+  border-left: 2px solid transparent;
 }
-.leaves a:hover,
-.tree-links a:hover {
-  background: var(--tint);
+.leaves .router-link-exact-active {
+  border-color: var(--accent);
 }
 .tree-links {
   margin-top: 24px;
@@ -224,7 +157,7 @@
   padding: 7px 8px;
 }
 .toc {
-  padding: 40px 24px;
+  padding: 22px 18px;
   border-left: 1px solid var(--line);
 }
 .toc strong {
@@ -240,7 +173,7 @@
   line-height: 1.6;
   padding: 6px 12px;
   color: var(--muted);
-  border-left: 2px solid var(--line);
+  border-left: 2px solid transparent;
 }
 .toc button.sub {
   padding-left: 26px;
@@ -248,8 +181,8 @@
 }
 .toc button.here,
 .toc button:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--accent);
+  color: var(--accent);
   font-weight: 600;
 }
 .wiki-page {
@@ -306,30 +239,27 @@
 .byline a,
 .pager a,
 .intro-title button {
-  color: var(--teal);
+  color: var(--accent);
 }
 .byline .inline,
 .intro-title button {
   gap: 6px;
 }
 .byline span:first-child {
-  color: var(--teal);
-  background: var(--tint);
-  font-size: 13px;
-  padding: 3px 9px;
-  border-radius: 4px;
+  color: var(--accent);
+  font-weight: 500;
 }
 .lead,
 .markdown {
-  line-height: 1.98;
+  line-height: 1.85;
   letter-spacing: 0.015em;
   overflow-wrap: anywhere;
 }
 .lead {
-  margin: 20px 0;
-  padding: 12px 18px;
-  background: color-mix(in srgb, var(--tint) 58%, var(--sheet));
-  border-left: 3px solid var(--teal);
+  margin: 12px 0 20px;
+  line-height: 1.8;
+  font-size: 15px;
+  color: var(--muted);
 }
 .markdown p,
 .markdown ul,
@@ -341,7 +271,7 @@
   padding-left: 1.6em;
 }
 .markdown li::marker {
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 600;
 }
 .markdown li {
@@ -363,8 +293,6 @@
 }
 .markdown pre {
   padding: 16px 22px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
   background: var(--side);
   font-size: 15px;
   line-height: 1.75;
@@ -377,7 +305,7 @@
   max-width: 100%;
 }
 .markdown a {
-  color: var(--teal);
+  color: var(--accent);
   text-decoration: underline;
 }
 .doc iframe {
@@ -398,9 +326,6 @@
 .wiki .filters {
   margin-top: 20px;
 }
-.wiki .filters select {
-  border-color: var(--line);
-}
 .modes {
   border-bottom: 1px solid var(--line);
   gap: 26px;
@@ -415,8 +340,8 @@
   border-bottom: 2px solid transparent;
 }
 .modes button[aria-pressed='true'] {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--accent);
+  color: var(--accent);
   font-weight: 600;
 }
 .wiki .shelf h2 {
@@ -444,7 +369,7 @@
   text-align: right;
 }
 .resource svg {
-  color: var(--teal);
+  color: var(--accent);
 }
 .resource > a:last-child {
   padding: 10px 4px;
@@ -558,14 +483,8 @@
     padding-right: var(--pad);
   }
   .wiki-tools > a,
-  .finder kbd,
-  .theme-switch span,
-  .theme-switch svg:last-of-type {
+  .finder kbd {
     display: none;
-  }
-  .theme-switch {
-    border: none;
-    padding: 4px;
   }
   .wiki-bar .finder {
     margin-inline: 14px 9px;
@@ -617,10 +536,6 @@
   .crumb {
     margin-bottom: 15px;
   }
-  .lead {
-    padding: 10px 14px;
-    font-size: 15px;
-  }
   .byline {
     font-size: 13px;
     gap: 12px;
@@ -660,4 +575,43 @@
   .markdown pre {
     padding: 12px;
   }
+}
+
+.markdown .cited {
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+.byline .ask-this {
+  margin-left: auto;
+}
+.byline .ask-this + button {
+  margin-left: 0;
+}
+@media (max-width: 550px) {
+  .byline:has(.ask-this) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 12px;
+  }
+  .byline .ask-this {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+  .byline .ask-this + button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+.library-hero {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.library-hero p {
+  font-size: 14px;
+  color: var(--muted);
 }

@@ -1,0 +1,54 @@
+[
+  {
+    "section": "competitions",
+    "name": "山东师范大学教务处 · 通知公告",
+    "url": "https://bkjy.sdnu.edu.cn/index/tzgg.htm",
+    "links": "a[href*='/info/1371/']",
+    "heading": "h4.he_title5",
+    "include": "竞赛|大赛|挑战赛|选拔赛|锦标赛|三创赛|蓝桥杯",
+    "exclude": "公示|获奖名单|表彰",
+    "body": ".v_news_content"
+  },
+  {
+    "section": "labs",
+    "name": "北京大学信息工程学院 · 通知公告",
+    "url": "https://www.ece.pku.edu.cn/xwzx/tzgg.htm",
+    "links": "a[href*='/info/1008/']",
+    "heading": "font",
+    "include": "实习|科研助理|研究助理|课题组.*招收|实验室.*招生",
+    "exclude": "结果公示|录取名单",
+    "body": ".v_news_content"
+  },
+  {
+    "section": "labs",
+    "name": "中国科学技术大学 · 张岸课题组招生",
+    "url": "https://faculty.ustc.edu.cn/zhangan12/zh_CN/zdylm/999932/list/index.htm",
+    "body": "#rightside .content"
+  },
+  {
+    "section": "labs",
+    "name": "清华科蓝先进智能数据库研究院 · 实习生招聘",
+    "url": "https://www.aidb.tsinghua.edu.cn/jrwm1/sxszp.htm",
+    "body": "#vsb_content"
+  },
+  {
+    "section": "conferences",
+    "name": "ICML 2027 · 征稿通知",
+    "url": "https://icml.cc/Conferences/2027",
+    "links": "a[href^='/Conferences/2027/CallFor']",
+    "include": "Call for .*Papers|Call for Workshops",
+    "body": "main .container .container"
+  },
+  {
+    "section": "conferences",
+    "name": "ACL 2027 · 主会征稿",
+    "url": "https://2027.aclweb.org/calls/main/",
+    "body": "section.page__content"
+  },
+  {
+    "section": "conferences",
+    "name": "IJCAI 2027 · 主会征稿",
+    "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "body": "article .entry-content"
+  }
+]

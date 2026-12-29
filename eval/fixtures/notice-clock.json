@@ -1,0 +1,13 @@
+[
+  {"id":"T01-before","at":"2026-06-15T16:59","row":{"start":"2026-06-01","end":"2026-06-15T17:00","closed":""},"expected":"报名中"},
+  {"id":"T01-end","at":"2026-06-15T17:00","row":{"start":"2026-06-01","end":"2026-06-15T17:00"},"expected":"已结束"},
+  {"id":"T02-date","at":"2026-07-08T23:59","row":{"start":"2026-06-29","end":"2026-07-08"},"expected":"报名中"},
+  {"id":"T02-next","at":"2026-07-09T00:00","row":{"start":"2026-06-29","end":"2026-07-08"},"expected":"已结束"},
+  {"id":"T03-closed","at":"2026-06-15T17:00","row":{"closed":true},"expected":"已结束"},
+  {"id":"before-start","at":"2026-06-01T08:59","row":{"start":"2026-06-01T09:00"},"expected":"未开始"},
+  {"id":"start","at":"2026-06-01T09:00","row":{"start":"2026-06-01T09:00","end":"2026-06-02"},"expected":"报名中"},
+  {"id":"unknown","at":"2026-06-09T12:00","row":{"closed":""},"expected":"待确认"},
+  {"id":"missing-start","at":"2026-06-09T12:00","row":{"end":"2026-06-12"},"expected":"待确认"},
+  {"id":"invalid-boolean","at":"2026-06-09T12:00","row":{"closed":"false","start":"2026-06-01","end":"2026-06-15"},"expected":"待确认"},
+  {"id":"materials","at":"2026-06-09T12:00","row":{"start":"2026-06-01","end":"2026-06-12","materials":"2026-06-08"},"expected":"报名中"}
+]

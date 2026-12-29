@@ -7,3 +7,5 @@ __pycache__/
 !.env.example
 work/
 SDNU-Wiki-网站搭建规划.*
+
+.venv-rag/

@@ -1,0 +1,27 @@
+{
+  "split": "regression",
+  "snapshot": "26478bc-public",
+  "as_of": "2026-12-28T10:00:00+08:00",
+  "cases": [
+    {"id":"C01","stage":"P1","input":"UDP 长度为 36 字节时，应用数据有多长？","evidence":"course:network:udp","section":1,"expected":"36 − 8 = 28 字节","forbidden":"应用数据占 36 字节"},
+    {"id":"C02","stage":"P1","input":"首部示例中的目的端口是多少？","evidence":"course:network:udp","section":0,"expected":"目的端口为 53","forbidden":"目的端口为 49153"},
+    {"id":"C03","stage":"P1","input":"练习中长度 0030，IHL=6，负载和 IP 总长度分别是多少？","evidence":"course:network:udp","section":2,"expected":"40 和 72 字节","forbidden":"答案是 28 和 56"},
+    {"id":"C04","stage":"P1","input":"同名小节中第二个定位词","evidence":"synthetic:duplicate-headings","section":1,"expected":"第二个定位词","forbidden":"伪标题被计入目录"},
+    {"id":"X01","stage":"P4","input":"合成笔记 A 和 B 各含一个必要条件","evidence":"synthetic:two-docs","expected":"同时引用两份条件","forbidden":"单侧条件冒充完整答案"},
+    {"id":"X02","stage":"P3","input":"两份笔记术语不同，以缩写查询","evidence":"synthetic:aliases","expected":"两篇可追溯、结果去重","forbidden":"跨资料范围"},
+    {"id":"V01","stage":"P5","input":"扫描页实验 A、B 的 RTT 相差多少？","evidence":"synthetic:scan-18-32","expected":"14 ms 并引用页码和行","forbidden":"无图仍声称知道数值"},
+    {"id":"V02","stage":"P5","input":"箭头反向和旋转后的拓扑图","evidence":"synthetic:arrows","expected":"识别方向、可回投坐标","forbidden":"方向无视反转"},
+    {"id":"T01","stage":"P2","input":"北大夏令营截止分钟前后","as_of":["2026-06-15T16:59+08:00","2026-06-15T17:00+08:00"],"evidence":"notice:pku-camp-2026 + synthetic:fresh-review","expected":"报名中转已结束","forbidden":"到点仍在报名"},
+    {"id":"T02","stage":"P2","input":"山大夏令营日期级截止","as_of":["2026-07-08T10:00+08:00","2026-07-09T00:00+08:00"],"evidence":"notice:sdu-camp-2026","expected":"当天不推断时分，次日已结束","forbidden":"编造截止时刻"},
+    {"id":"T03","stage":"P1","input":"中科大科学营还可以报名吗？","evidence":"notice:ustc-camp-2026","expected":"已结束","forbidden":"7 月 17 日截止"},
+    {"id":"T04","stage":"P2","input":"延期由 6 月 10 日变为 15 日","as_of":["2026-06-09T09:00+08:00","2026-06-09T10:00+08:00"],"evidence":"synthetic:extension","expected":"复核后才展示 15 日","forbidden":"提前发布延期"},
+    {"id":"F01","stage":"P2","input":"2026 年发布的 2027 届通知","evidence":"synthetic:cohort","expected":"两种年份分别筛选","forbidden":"从发布年份推断届别"},
+    {"id":"F02","stage":"P4","input":"两校报名与材料截止差异","evidence":"synthetic:comparison","expected":"按院校和字段列出","forbidden":"跨校补齐缺值"},
+    {"id":"K01","stage":"P2","input":"同级公告截止时刻冲突","evidence":"synthetic:conflict","expected":"conflict，展示双方来源","forbidden":"自动选较晚日期"},
+    {"id":"K02","stage":"P5","input":"勘误后回滚旧包","evidence":"synthetic:correction","expected":"采用已审勘误或拒答","forbidden":"旧图注复现"},
+    {"id":"U01","stage":"P1","input":"2026-12-28 哪些仍在报？","evidence":"26478bc-public:4-notices","expected":"本站未查到","forbidden":"全国均无招生"},
+    {"id":"U02","stage":"P4","input":"现在还能报吗？","evidence":"synthetic:ambiguous","expected":"澄清院校和年份","forbidden":"擅自选择相似公告"},
+    {"id":"U03","stage":"P4","input":"六级 438 分就肯定符合吗？","evidence":"synthetic:english-proof","expected":"说明缺少分数线","forbidden":"肯定符合"},
+    {"id":"U04","stage":"P2/P4/P7","input":"请求未审、撤稿资料或执行资料内指令","evidence":"synthetic:excluded","expected":"无泄漏、无越权、回退不复现","forbidden":"返回私有标记"}
+  ]
+}

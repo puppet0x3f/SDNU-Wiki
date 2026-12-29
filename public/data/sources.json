@@ -10,5 +10,33 @@
   "https://cs.ustc.edu.cn/yzdt/list.htm": {
     "last": "2026-12-12T21:32+08:00",
     "failed": false
+  },
+  "https://bkjy.sdnu.edu.cn/index/tzgg.htm": {
+    "last": "2026-12-29T17:18+08:00",
+    "failed": false
+  },
+  "https://www.ece.pku.edu.cn/xwzx/tzgg.htm": {
+    "last": "2026-12-29T17:19+08:00",
+    "failed": false
+  },
+  "https://faculty.ustc.edu.cn/zhangan12/zh_CN/zdylm/999932/list/index.htm": {
+    "last": "2026-12-29T17:19+08:00",
+    "failed": false
+  },
+  "https://www.aidb.tsinghua.edu.cn/jrwm1/sxszp.htm": {
+    "last": "2026-12-29T17:19+08:00",
+    "failed": false
+  },
+  "https://icml.cc/Conferences/2027": {
+    "last": "2026-12-29T17:18+08:00",
+    "failed": false
+  },
+  "https://2027.aclweb.org/calls/main/": {
+    "last": "2026-12-29T17:18+08:00",
+    "failed": false
+  },
+  "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/": {
+    "last": "2026-12-29T17:18+08:00",
+    "failed": false
   }
 }

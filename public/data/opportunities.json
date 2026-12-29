@@ -1,0 +1,273 @@
+[
+  {
+    "id": "sanchuang-17",
+    "section": "competitions",
+    "source_key": "https://bkjy.sdnu.edu.cn/index/tzgg.htm",
+    "title": "第十七届全国大学生电子商务「三创赛」校内选拔",
+    "org": "山东师范大学",
+    "type": "创新创业",
+    "summary": "由山师教务处主办校内选拔，学生可跨专业组队。校赛计划在 3 月 1 日至 4 月 10 日举行，之后还有省赛和全国总决赛。",
+    "checked": "2026-12-29",
+    "url": "https://bkjy.sdnu.edu.cn/info/1371/20211.htm",
+    "posted": "2026-12-09",
+    "audience": "全日制在校大学生，专业不限",
+    "format": "3 至 5 位学生组队，设队长 1 人",
+    "tags": [
+      "三创赛",
+      "电子商务",
+      "团队赛"
+    ],
+    "dates": [
+      {
+        "label": "参赛队报名",
+        "at": "2027-01-20",
+        "zone": "Asia/Shanghai"
+      }
+    ]
+  },
+  {
+    "id": "ustc-zhangan",
+    "section": "labs",
+    "source_key": "https://faculty.ustc.edu.cn/zhangan12/zh_CN/zdylm/999932/list/index.htm",
+    "title": "张岸课题组 · 大语言模型与智能体",
+    "org": "中国科学技术大学",
+    "type": "导师招生",
+    "summary": "课题组主页列出硕士、博士及本科实习生三类机会，研究涉及大模型能力、推理和自我提升。联系时请按原文准备个人简介与简历。",
+    "checked": "2026-12-29",
+    "url": "https://faculty.ustc.edu.cn/zhangan12/zh_CN/zdylm/999932/list/index.htm",
+    "audience": "人工智能、计算机、数学等相关背景",
+    "format": "本科科研实习、硕士及博士招生",
+    "tags": [
+      "LLM",
+      "AI Agent",
+      "本科实习",
+      "硕博招生"
+    ],
+    "ongoing": true,
+    "dates": []
+  },
+  {
+    "id": "acl-2027",
+    "section": "conferences",
+    "source_key": "https://2027.aclweb.org/calls/main/",
+    "title": "ACL 2027 · 计算语言学年会主会征稿",
+    "org": "ACL",
+    "type": "CCF A",
+    "summary": "主会接收计算语言学和自然语言处理方向长文及短文。先通过 ARR 获得评审，再向 ACL 进行会议确认，两次提交的时间不同。",
+    "checked": "2026-12-29",
+    "url": "https://2027.aclweb.org/calls/main/",
+    "format": "主会长文、短文，采用 ACL Rolling Review",
+    "tags": [
+      "自然语言处理",
+      "NLP",
+      "计算语言学"
+    ],
+    "dates": [
+      {
+        "label": "ARR 投稿",
+        "at": "2027-01-04T23:59",
+        "zone": "AoE"
+      },
+      {
+        "label": "会议确认",
+        "at": "2027-03-15T23:59",
+        "zone": "AoE"
+      },
+      {
+        "label": "终稿提交",
+        "at": "2027-05-21T23:59",
+        "zone": "AoE"
+      }
+    ]
+  },
+  {
+    "id": "sdnu-energy-20",
+    "section": "competitions",
+    "source_key": "https://bkjy.sdnu.edu.cn/index/tzgg.htm",
+    "title": "第二十届全国大学生节能减排竞赛 · 校内选拔",
+    "org": "山东师范大学",
+    "type": "科技创新",
+    "summary": "提交报名汇总表、申报书和作品附件参加初评。研究生参与的队伍归入研究生组。初评和答辩日期请留意后续通知。",
+    "checked": "2026-12-29",
+    "url": "https://bkjy.sdnu.edu.cn/info/1371/20181.htm",
+    "posted": "2026-12-07",
+    "audience": "全日制专科生、本科生及非在职硕博研究生",
+    "format": "团队不超过 7 人，指导教师最多 3 人",
+    "tags": [
+      "节能减排",
+      "科技竞赛",
+      "团队赛"
+    ],
+    "dates": [
+      {
+        "label": "校赛材料提交",
+        "at": "2027-03-23T00:00",
+        "zone": "Asia/Shanghai"
+      }
+    ]
+  },
+  {
+    "id": "thu-aidb",
+    "section": "labs",
+    "source_key": "https://www.aidb.tsinghua.edu.cn/jrwm1/sxszp.htm",
+    "title": "清华科蓝先进智能数据库研究院 · 实习生招募",
+    "org": "清华大学",
+    "type": "科研实习",
+    "summary": "方向涵盖数据技术和人工智能在工业场景中的应用。需要具备数据结构与算法基础，申请前请向研究院确认项目和名额。",
+    "checked": "2026-12-29",
+    "url": "https://www.aidb.tsinghua.edu.cn/jrwm1/sxszp.htm",
+    "audience": "计算机、信息管理、自动化、数学等专业本科生或研究生",
+    "format": "每周至少 3 天，持续 6 个月或以上",
+    "tags": [
+      "人工智能",
+      "数据库",
+      "边缘计算",
+      "本科实习"
+    ],
+    "dates": []
+  },
+  {
+    "id": "ijcai-2027",
+    "section": "conferences",
+    "source_key": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "title": "IJCAI 2027 · 国际人工智能联合会议主会征稿",
+    "org": "IJCAI",
+    "type": "CCF A",
+    "summary": "主会先提交摘要，再补充作者信息和含附录的完整论文。以下为主会时间，专题赛道有单独的征稿安排。",
+    "checked": "2026-12-29",
+    "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "format": "主会论文（Main Track）",
+    "location": "日本京都、中国横琴",
+    "tags": [
+      "人工智能",
+      "机器学习",
+      "推理"
+    ],
+    "dates": [
+      {
+        "label": "摘要提交",
+        "at": "2027-01-04T23:59",
+        "zone": "AoE"
+      },
+      {
+        "label": "全文与作者信息",
+        "at": "2027-01-11T23:59",
+        "zone": "AoE"
+      }
+    ]
+  },
+  {
+    "id": "lanqiao-18",
+    "section": "competitions",
+    "source_key": "https://bkjy.sdnu.edu.cn/index/tzgg.htm",
+    "title": "第十八届蓝桥杯全国大学生软件和信息技术大赛",
+    "org": "山东师范大学",
+    "type": "程序设计",
+    "summary": "省赛与全国选拔赛各赛道分别报名。软件、电子、人工智能和鸿蒙赛道的报名时间早于视觉艺术设计、数字科技创新赛。请按赛道核实资格。",
+    "checked": "2026-12-29",
+    "url": "https://bkjy.sdnu.edu.cn/info/1371/19901.htm",
+    "posted": "2026-11-01",
+    "audience": "符合各赛道资格的全日制在校学生",
+    "format": "按赛道分组，详见各项目竞赛规则",
+    "tags": [
+      "蓝桥杯",
+      "算法",
+      "人工智能",
+      "数字科技"
+    ],
+    "dates": [
+      {
+        "label": "软件、电子、人工智能及鸿蒙赛道",
+        "at": "2026-12-18T14:00",
+        "zone": "Asia/Shanghai"
+      },
+      {
+        "label": "视觉设计与数字科技报名及交件",
+        "at": "2027-04-26T14:00",
+        "zone": "Asia/Shanghai"
+      }
+    ]
+  },
+  {
+    "id": "icml-2027",
+    "section": "conferences",
+    "source_key": "https://icml.cc/Conferences/2027",
+    "title": "ICML 2027 · 国际机器学习大会主会征稿",
+    "org": "ICML",
+    "type": "CCF A",
+    "summary": "主会使用 OpenReview 提交。建议提前准备账号，确认摘要与作者列表后再提交全文。本届另有投稿费用与减免安排，请同时核对官网。",
+    "checked": "2026-12-29",
+    "url": "https://icml.cc/Conferences/2027/CallForPapers",
+    "format": "主会论文，线下会议",
+    "location": "巴西里约热内卢",
+    "tags": [
+      "机器学习",
+      "深度学习",
+      "人工智能"
+    ],
+    "dates": [
+      {
+        "label": "摘要提交",
+        "at": "2027-01-14T23:59",
+        "zone": "AoE"
+      },
+      {
+        "label": "全文提交",
+        "at": "2027-01-22T23:59",
+        "zone": "AoE"
+      }
+    ]
+  },
+  {
+    "id": "pku-shao",
+    "section": "labs",
+    "source_key": "https://www.ece.pku.edu.cn/xwzx/tzgg.htm",
+    "title": "王少聪课题组 · 忆阻器与存算一体实习",
+    "org": "北京大学",
+    "type": "科研实习",
+    "summary": "参与器件电学测试、实验数据处理和仿真工作。公告列出 1 个实习岗位，具有 Python 或 SPICE 经验者优先。",
+    "checked": "2026-12-29",
+    "url": "https://www.ece.pku.edu.cn/info/1008/3247.htm",
+    "posted": "2026-11-10",
+    "audience": "微电子、材料、自动化等相关专业本科及以上在读",
+    "location": "深圳大学城北大校区",
+    "tags": [
+      "集成电路",
+      "Python",
+      "器件测试"
+    ],
+    "dates": [
+      {
+        "label": "申请材料提交",
+        "at": "2026-11-13",
+        "zone": "Asia/Shanghai"
+      }
+    ]
+  },
+  {
+    "id": "sdnu-math-15",
+    "section": "competitions",
+    "source_key": "https://bkjy.sdnu.edu.cn/index/tzgg.htm",
+    "title": "第十五届本科生数学建模校内选拔赛",
+    "org": "山东师范大学",
+    "type": "数学建模",
+    "summary": "校赛使用两项外部赛事的题目，参赛队可以只做校赛。校赛获奖是参加本届国赛的必要条件。论文提交时间另行通知。",
+    "checked": "2026-12-29",
+    "url": "https://bkjy.sdnu.edu.cn/info/1371/18821.htm",
+    "posted": "2026-05-07",
+    "audience": "山东师范大学在籍本科生",
+    "format": "3 人一队，鼓励跨学院组队",
+    "tags": [
+      "数学建模",
+      "国赛选拔",
+      "团队赛"
+    ],
+    "dates": [
+      {
+        "label": "校赛结束",
+        "at": "2026-05-31",
+        "zone": "Asia/Shanghai"
+      }
+    ]
+  }
+]
