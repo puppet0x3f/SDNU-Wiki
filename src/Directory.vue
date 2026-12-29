@@ -12,7 +12,7 @@ import {
   isPast,
   type Entry,
 } from './directory'
-import { courses, checks, display, loading, error, opportunityError, refresh, now } from './library'
+import { checks, display, loading, error, opportunityError, refresh, now } from './library'
 import { ragEnabled, lastAsk } from './rag/client'
 import Agenda from './Agenda.vue'
 const props = defineProps<{ saved: string[] }>()
@@ -21,8 +21,7 @@ const route = useRoute(),
   router = useRouter()
 const page = computed(() => String(route.name))
 const current = computed(() => sectionKeys.find((k) => k === page.value))
-const home = computed(() => page.value === 'home'),
-  search = computed(() => page.value === 'search'),
+const search = computed(() => page.value === 'search'),
   savedView = computed(() => page.value === 'saved')
 const param = (k: string) => String(route.query[k] || '')
 const term = computed(() => param('q').trim())
@@ -167,11 +166,10 @@ function openAsk() {
         ><component :is="sections[k].icon" />{{ sections[k].title }}<ChevronRight
       /></RouterLink>
     </div>
-    <div v-else class="bulletin" :class="{ single: !home && !current }">
+    <div v-else class="bulletin" :class="{ single: !current }">
       <section class="stories">
         <div class="row feed-head">
-          <h2 v-if="home">信息速览</h2>
-          <h2 v-else-if="current" class="inline">
+          <h2 v-if="current" class="inline">
             {{
               current === 'notices'
                 ? '通知列表'
@@ -186,15 +184,13 @@ function openAsk() {
             {{ search ? '搜索结果' : '已收藏' }}<small>{{ rows.length }} 项</small>
           </h2>
           <div class="feed-controls row">
-            <template v-if="home || current">
-              <button :aria-pressed="!param('sort')" @click="change('sort', '')">
-                {{ !current ? '最新收录' : '全部' }}
-              </button>
+            <template v-if="current">
+              <button :aria-pressed="!param('sort')" @click="change('sort', '')">全部</button>
               <button :aria-pressed="param('sort') === 'deadline'" @click="change('sort', 'deadline')">
                 临近截止
               </button>
             </template>
-            <label v-if="!current" class="inline">
+            <label v-else class="inline">
               <select
                 aria-label="筛选板块"
                 :value="param('section')"
@@ -273,9 +269,9 @@ function openAsk() {
           查看更多 <ChevronDown />
         </button>
       </section>
-      <aside v-if="home || current" class="rail">
+      <aside v-if="current" class="rail">
         <Agenda :items="filtered" />
-        <section v-if="current" class="source-list">
+        <section class="source-list">
           <h2>信息来源</h2>
           <a v-for="s in sources" :key="s.url" :href="s.url" target="_blank" rel="noopener">
             <span>{{ s.name }} <ArrowUpRight /></span>
@@ -296,15 +292,6 @@ function openAsk() {
             ><span>CCF 推荐会议目录 <ArrowUpRight /></span
           ></a>
           <p>本站仅收录部分公开信息，申请前请核对最新原文。</p>
-        </section>
-        <section v-else class="reading">
-          <div class="row">
-            <h2>课程书架</h2>
-            <RouterLink to="/courses" class="inline">全部课程 <ArrowRight /></RouterLink>
-          </div>
-          <RouterLink v-for="c in courses" :key="c.id" :to="'/course/' + c.id" class="row shelf-link">
-            <strong>{{ c.name }}</strong><small>{{ c.files.length }} 份资料</small>
-          </RouterLink>
         </section>
       </aside>
     </div>

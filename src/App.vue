@@ -6,7 +6,6 @@ import {
   Search,
   ArrowUpRight,
   ArrowRight,
-  ExternalLink,
   TrendingUp,
   Menu,
   X,
@@ -50,7 +49,7 @@ const selected = computed(() => courses.find((c) => c.id === route.params.id))
 const file = computed(() => selected.value?.files.find((f) => f.id === route.params.file))
 const group = computed(() => record.value?.section || page.value)
 const directory = computed(() =>
-  ['home', 'saved', 'search', 'competitions', 'notices', 'labs', 'conferences'].includes(page.value),
+  ['saved', 'search', 'competitions', 'notices', 'labs', 'conferences'].includes(page.value),
 )
 const titles: Record<string, string> = {
   home: '山师学习指南',
@@ -158,7 +157,7 @@ function back(path: string) {
     @toggle="toggle"
     @filter="filter"
   />
-  <div v-else class="portal" :data-theme="theme">
+  <div v-else class="portal" :class="{ home }" :data-theme="theme">
     <header class="top" @keydown.esc="menu = false">
       <div class="row">
         <RouterLink to="/" class="brand"><img src="/guide.svg" alt="" />SDNU Wiki</RouterLink>
@@ -205,18 +204,20 @@ function back(path: string) {
       </div>
     </header>
     <main>
-      <section v-if="home" class="hero wrap">
-        <div>
+      <section v-if="home" class="home-index wrap">
+        <div class="home-title">
+          <img src="/guide.svg" alt="" />
           <h1>山师学习指南</h1>
           <p>为山师同学整理课程资料，汇总竞赛与升学科研机会。</p>
-          <div class="hero-links row">
-            <RouterLink to="/courses" class="primary inline">开始阅读 <ArrowRight /></RouterLink>
-            <a :href="repo" target="_blank" rel="noopener" class="inline"
-              >在 GitHub 上查看 <ExternalLink
-            /></a>
-          </div>
         </div>
-        <img src="/guide.svg" alt="" />
+        <nav class="section-index" aria-label="板块索引">
+          <RouterLink v-for="k in sectionKeys" :key="k" :to="'/' + k" :aria-label="sections[k].title">
+            <component :is="sections[k].icon" />
+            <strong>{{ sections[k].title }}</strong>
+            <span>{{ sections[k].summary }}</span>
+            <ArrowRight />
+          </RouterLink>
+        </nav>
       </section>
       <section v-else-if="page === 'search'" class="intro wrap">
         <h1>站内搜索</h1>
@@ -233,7 +234,7 @@ function back(path: string) {
           <button type="submit" class="primary">搜索</button>
         </form>
       </section>
-      <div v-if="home || page === 'search'" class="quick row wrap" :class="{ compact: !home }">
+      <div v-if="page === 'search'" class="quick row wrap">
         <span class="inline"><TrendingUp />快捷搜索</span>
         <button
           v-for="word in ['数学建模', '夏令营', '大模型', '计网', 'ICML']"
@@ -245,7 +246,7 @@ function back(path: string) {
       </div>
       <Ask v-if="page === 'ask' && ragEnabled" :key="route.fullPath" />
       <Directory v-else-if="directory" :key="page" :saved="saved" @toggle="toggle" />
-      <div v-else class="wrap body">
+      <div v-else-if="!home" class="wrap body">
         <OpportunityDetail
           v-if="page === 'opportunity' && record?.item"
           :row="record"
