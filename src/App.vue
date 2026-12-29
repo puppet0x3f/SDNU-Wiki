@@ -52,7 +52,7 @@ const directory = computed(() =>
   ['saved', 'search', 'competitions', 'notices', 'labs', 'conferences'].includes(page.value),
 )
 const titles: Record<string, string> = {
-  home: '山师学习指南',
+  home: 'SDNU Wiki',
   saved: '我的收藏',
   about: '关于本站',
   ask: '资料问答',
@@ -129,7 +129,7 @@ watch(
 )
 watch(
   () => file.value?.title || selected.value?.name || record.value?.title || titles[page.value],
-  (t) => (document.title = (t || '页面') + ' · SDNU Wiki'),
+  (t) => (document.title = home.value ? titles.home : (t || '页面') + ' · SDNU Wiki'),
   { immediate: true },
 )
 function feedback() {
@@ -207,8 +207,7 @@ function back(path: string) {
       <section v-if="home" class="home-index wrap">
         <div class="home-title">
           <img src="/guide.svg" alt="" />
-          <h1>山师学习指南</h1>
-          <p>为山师同学整理课程资料，汇总竞赛与升学科研机会。</p>
+          <h1>{{ titles.home }}</h1>
         </div>
         <nav class="section-index" aria-label="板块索引">
           <RouterLink v-for="k in sectionKeys" :key="k" :to="'/' + k" :aria-label="sections[k].title">
