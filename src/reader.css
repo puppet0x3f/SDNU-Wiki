@@ -7,26 +7,22 @@
   color: var(--ink);
   min-height: 100dvh;
 }
-.wiki-bar,
 .wiki-layout {
   display: grid;
   grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
 }
 .wiki-bar {
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) auto;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 6;
   height: var(--bar);
-  background: var(--side);
-  border-bottom: 1px solid var(--line);
 }
 .wiki-bar .brand {
   padding-left: 24px;
 }
 .wiki-bar .finder {
-  margin-left: var(--pad);
-  width: min(370px, 70%);
+  margin-inline: var(--pad) 24px;
+  max-width: 370px;
   position: relative;
 }
 .results {
@@ -60,7 +56,8 @@
   color: var(--accent);
 }
 .wiki-tools {
-  justify-self: end;
+  display: flex;
+  align-items: center;
   gap: 24px;
   white-space: nowrap;
   padding-right: 30px;
@@ -396,20 +393,18 @@
   text-align: right;
   margin-left: auto;
 }
-@media (max-width: 1100px) {
-  .wiki-layout {
-    grid-template-columns: var(--left) minmax(0, 1fr);
-  }
+@media (max-width: 1160px) {
   .wiki-bar {
-    grid-template-columns: var(--left) minmax(0, 1fr) auto;
-  }
-  .wiki-bar .finder {
-    width: auto;
-    margin-right: 24px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
   .wiki-tools {
     gap: 14px;
     padding-right: 20px;
+  }
+}
+@media (max-width: 1100px) {
+  .wiki-layout {
+    grid-template-columns: var(--left) minmax(0, 1fr);
   }
   .wiki-mobile {
     display: flex;
@@ -468,9 +463,6 @@
   .wiki-layout {
     display: block;
   }
-  .wiki-bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
   .wiki-bar .brand {
     padding-left: var(--pad);
     font-size: 21px;
@@ -480,6 +472,7 @@
     width: 29px;
   }
   .wiki-tools {
+    gap: 6px;
     padding-right: var(--pad);
   }
   .wiki-tools > a,
@@ -489,15 +482,15 @@
   .wiki-bar .finder {
     margin-inline: 14px 9px;
   }
-  .finder label {
+  .wiki-bar .finder label {
     gap: 5px;
     height: 35px;
     padding: 0 8px;
   }
-  .finder input {
+  .wiki-bar .finder input {
     font-size: 13px;
   }
-  .finder svg {
+  .wiki-bar .finder svg {
     width: 15px;
   }
   .results {
@@ -574,6 +567,11 @@
   }
   .markdown pre {
     padding: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .wiki-bar .brand img {
+    display: none;
   }
 }
 

@@ -28,6 +28,7 @@ import {
 } from './library'
 import { entries, sections, sectionKeys } from './directory'
 import Reader from './Reader.vue'
+import SectionNav from './SectionNav.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
 import Ask from './Ask.vue'
 import Directory from './Directory.vue'
@@ -174,15 +175,7 @@ function back(path: string) {
           <kbd>{{ shortcut }}</kbd>
         </form>
         <div class="navigation" :class="{ open: menu }">
-          <nav aria-label="主导航" @click="menu = false">
-            <RouterLink to="/" class="mobile" :class="{ active: home }">首页</RouterLink>
-            <div class="mobile-sections">
-              <RouterLink v-for="k in sectionKeys" :key="k" :to="'/' + k" :class="{ active: group === k }">{{
-                sections[k].title
-              }}</RouterLink>
-            </div>
-            <RouterLink to="/about" class="mobile">关于本站</RouterLink>
-          </nav>
+          <SectionNav :active="group" @click="menu = false" />
           <div class="menu-tools row">
             <RouterLink v-if="ragEnabled" to="/ask" class="inline ask-link" @click="menu = false">
               <MessageCircleQuestion />问资料

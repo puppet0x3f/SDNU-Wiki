@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Menu,
+  X,
   Clock3,
   Link2,
   Check,
@@ -23,6 +24,7 @@ import {
   List,
 } from 'lucide-vue-next'
 import { courses, type Course, type Resource } from './library'
+import SectionNav from './SectionNav.vue'
 import ThemeSwitch from './ThemeSwitch.vue'
 import './reader.css'
 
@@ -209,7 +211,7 @@ onUnmounted(() => {
 </script>
 <template>
   <div class="wiki" :data-theme="theme">
-    <header class="wiki-bar">
+    <header class="wiki-bar top">
       <RouterLink to="/" class="brand"><img src="/guide.svg" alt="" />SDNU Wiki</RouterLink>
       <div class="finder" @focusout="leaveSearch">
         <label class="row"
@@ -217,7 +219,7 @@ onUnmounted(() => {
             type="search"
             ref="searchInput"
             v-model="search"
-            placeholder="搜索课程与资料"
+            placeholder="搜索资料"
             aria-label="搜索课程与资料"
             @keydown.enter.prevent="findFirst"
             @focus="drawer = ''"
@@ -236,10 +238,20 @@ onUnmounted(() => {
           /></RouterLink>
         </div>
       </div>
-      <div class="wiki-tools row">
-        <RouterLink to="/notices">保研招生</RouterLink>
+      <div class="wiki-tools">
+        <div class="navigation" :class="{ open: drawer === 'nav' }">
+          <SectionNav active="courses" @click="close" />
+        </div>
         <RouterLink to="/saved" class="inline"><Bookmark />我的收藏</RouterLink>
         <ThemeSwitch v-model="theme" />
+        <button
+          class="mobile icon"
+          aria-label="导航菜单"
+          :aria-expanded="drawer === 'nav'"
+          @click="drawer = drawer === 'nav' ? '' : 'nav'"
+        >
+          <X v-if="drawer === 'nav'" /><Menu v-else />
+        </button>
       </div>
     </header>
     <div class="wiki-mobile">

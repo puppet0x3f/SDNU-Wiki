@@ -186,8 +186,7 @@ kbd {
   font-size: 14px;
   line-height: 40px;
 }
-.navigation,
-.mobile-sections {
+.navigation {
   display: contents;
 }
 .top nav .active {
